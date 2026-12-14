@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Bullet Baller — an endless basketball shooting game.">
+  <title>Bullet Baller</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">BB</span><div><h1>BULLET BALLER</h1><p>ENDLESS HOOPS CHALLENGE</p></div></div>
+      <button id="installBtn" class="small-btn" hidden>Install App</button>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card main-score"><span>YOUR SCORE</span><strong id="score">0</strong></div>
+      <div class="score-card"><span>BEST</span><strong id="best">0</strong></div>
+      <div class="score-card"><span>MADE</span><strong id="made">0</strong></div>
+      <div class="score-card"><span>SHOTS</span><strong id="shots">0</strong></div>
+    </section>
+
+    <section class="game-wrap">
+      <canvas id="game" aria-label="Basketball game. Drag the ball backward and release to shoot." role="img"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="ball-emoji">🏀</div>
+          <p class="eyebrow">READY TO PLAY?</p>
+          <h2 id="overlayTitle">Take your shot.</h2>
+          <p id="overlayText">Drag the ball backward, aim at the hoop, then release.</p>
+          <button id="playBtn" class="primary-btn">PLAY NOW <span>→</span></button>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+
+    <nav class="controls" aria-label="Game controls">
+      <button id="pauseBtn" class="control-btn" disabled><span>Ⅱ</span> Pause</button>
+      <button id="newBtn" class="control-btn"><span>↻</span> New Game</button>
+      <button id="highBtn" class="control-btn"><span>★</span> High Score</button>
+    </nav>
+    <p class="tip"><span>HOW TO SHOOT</span> Touch or click the ball, drag backward, and release toward the hoop.</p>
+    <footer>Made for fun • No timer • Your best score stays on this device</footer>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
+    }
+  </script>
+</body>
+</html>

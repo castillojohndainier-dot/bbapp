@@ -1,0 +1,170 @@
+:root{--navy:#101a2b;--panel:#18263b;--orange:#ff8a28;--cream:#fff6e9;--muted:#a9b7c9;--green:#9de8b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#12456b 0,#081a31 48%,#030916 100%);color:var(--cream);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{width:min(1050px,100%);margin:0 auto;padding:22px 20px 18px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#ffb347,#ff6b24);color:#172033;font-weight:1000;font-size:16px;box-shadow:0 0 22px #ff8a2870,0 7px 20px #0005}.brand h1{font-size:clamp(18px,3vw,26px);letter-spacing:1.8px;margin:0;font-weight:950}.brand p{font-size:10px;letter-spacing:2.5px;color:var(--muted);margin:5px 0 0}.small-btn{border:1px solid #42536c;background:#1c2a40;color:white;border-radius:10px;padding:10px 14px;font-weight:750}.scoreboard{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:10px;margin-bottom:14px}.score-card{background:linear-gradient(145deg,#123253,#0a1c32);border:1px solid #23628a;box-shadow:inset 0 0 18px #1aa5ff0b;border-radius:15px;padding:13px 16px;min-width:0}.score-card span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.6px}.score-card strong{display:block;font-size:clamp(23px,4vw,34px);margin-top:4px;line-height:1.1}.main-score{border-color:#a95c2d;background:linear-gradient(135deg,#58341d,#202a3c)}.main-score strong{color:#ffb56d}.game-wrap{position:relative;border-radius:20px;overflow:hidden;border:2px solid #1dafff;box-shadow:0 0 0 3px #ff8a2820,0 0 28px #139fff30,0 18px 55px #0008;background:#07172f;min-height:300px}.game-wrap canvas{display:block;width:100%;height:clamp(340px,56vh,570px);touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:linear-gradient(90deg,#0e1a2b9c,#0e1a2b50);transition:opacity .25s}.overlay.hidden{opacity:0;pointer-events:none}.overlay-card{width:min(390px,100%);padding:25px 26px;border:1px solid #ffffff2b;border-radius:20px;background:linear-gradient(145deg,#102944f2,#071426f5);border-color:#2876a0;box-shadow:0 0 25px #19bfff24,0 20px 60px #0008;text-align:center;backdrop-filter:blur(8px)}.ball-emoji{font-size:42px;margin-bottom:6px}.eyebrow{color:#ffb56d;font-weight:900;letter-spacing:2px;font-size:11px;margin:0 0 8px}.overlay h2{font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0 0 10px}.overlay-card>p:not(.eyebrow){color:#c2cedc;font-size:14px;line-height:1.5;margin:0 auto 19px;max-width:290px}.primary-btn{width:100%;padding:14px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffc15a,#ff7625);color:#1c2431;font-weight:950;letter-spacing:.7px;box-shadow:0 0 18px #ff8a2850,0 6px 0 #b85b16;transition:transform .1s}.primary-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b85b16}.primary-btn span{float:right;font-size:18px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.control-btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 10px;border:1px solid #24618a;background:linear-gradient(145deg,#143553,#0b2037);color:#edf4ff;box-shadow:inset 0 0 14px #2aaeff0b;border-radius:12px;font-weight:800}.control-btn span{font-size:18px;color:#ffb56d}.control-btn:disabled{opacity:.45;cursor:not-allowed}.tip{font-size:12px;color:#aebbd0;text-align:center;line-height:1.6;margin:12px 0 18px}.tip span{color:#ffb56d;font-weight:900;letter-spacing:1px;margin-right:8px}footer{text-align:center;color:#74869f;font-size:11px;padding:8px 0}.toast{position:absolute;left:50%;top:18px;transform:translate(-50%,-10px);background:#111d2ce8;color:white;border:1px solid #ffffff2b;border-radius:999px;padding:9px 16px;font-weight:900;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.app{padding:14px 12px}.topbar{margin-bottom:14px}.brand-mark{width:42px;height:42px}.brand p{letter-spacing:1.3px;font-size:9px}.scoreboard{gap:6px}.score-card{padding:10px 9px;border-radius:11px}.score-card span{font-size:8px;letter-spacing:.8px}.score-card strong{font-size:24px}.game-wrap{border-radius:15px}.game-wrap canvas{height:52vh;min-height:330px}.controls{gap:6px}.control-btn{font-size:12px;padding:12px 5px;gap:5px}.tip{font-size:11px}.overlay-card{padding:22px 18px}}
+
+
+
+/* ===== BULLET BALLER ARCADE OVERRIDE ===== */
+
+:root {
+  --arcade-blue: #00eaff;
+  --arcade-purple: #a855f7;
+  --arcade-pink: #ff2bd6;
+  --arcade-yellow: #ffe66d;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #173d78 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 100%, #47156d 0%, transparent 38%),
+    #03050d;
+  color: #f5f8ff;
+}
+
+.app {
+  position: relative;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  border: 2px solid #00eaff88;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #111a32, #080b17 70%, #1b1030);
+  box-shadow:
+    0 0 0 4px #11152b,
+    0 0 0 6px #a855f766,
+    0 0 35px #00cfff35,
+    0 20px 60px #000b;
+}
+
+.brand-mark {
+  border: 2px solid #ffe66d;
+  background: linear-gradient(135deg, #00bfff, #713cff 75%);
+  color: white;
+  box-shadow: 0 0 18px #00eaff99;
+}
+
+.brand h1 {
+  font-family: "Arial Black", Arial, sans-serif;
+  text-shadow: 0 0 8px #00eaff, 0 0 22px #0077ff;
+}
+
+.brand p {
+  color: #00eaff;
+}
+
+.score-card {
+  border: 1px solid #00eaff88;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #172545, #080e1d);
+  box-shadow: inset 0 0 18px #00eaff0d, 0 0 12px #0077ff22;
+}
+
+.score-card span {
+  color: #9eb8dc;
+}
+
+.score-card strong {
+  color: #ffe66d;
+  text-shadow: 0 0 12px #ffb70066;
+}
+
+.main-score {
+  border-color: #ffe66d;
+  background: linear-gradient(135deg, #3d2855, #10223e);
+  box-shadow: 0 0 16px #a855f744;
+}
+
+.game-wrap {
+  border: 3px solid #00eaff;
+  border-radius: 15px;
+  background: #050914;
+  box-shadow:
+    0 0 0 3px #a855f755,
+    0 0 24px #00eaff66,
+    0 0 45px #713cff33;
+}
+
+.game-wrap canvas {
+  border-radius: 8px;
+}
+
+.overlay {
+  background: #030714b8;
+  backdrop-filter: blur(6px);
+}
+
+.overlay-card {
+  border: 1px solid #00eaff;
+  background: linear-gradient(145deg, #172748f5, #090d1cf5);
+  box-shadow: 0 0 30px #00eaff33, 0 0 45px #a855f722;
+}
+
+.eyebrow,
+.tip span {
+  color: #00eaff;
+}
+
+.overlay-card h2 {
+  text-shadow: 0 0 14px #0077ff88;
+}
+
+button {
+  border: 1px solid #00eaff;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #20466f, #11162b);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 0 12px #00eaff25;
+  transition: transform .15s, box-shadow .15s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #00eaff88;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primary-btn,
+#playBtn {
+  border: 1px solid #ffe66d;
+  background: linear-gradient(180deg, #ffe66d, #ff8a21);
+  color: #211000;
+  box-shadow: 0 0 18px #ff9f2f77;
+}
+
+#newBtn {
+  border-color: #ff2bd6;
+}
+
+#highBtn {
+  border-color: #a855f7;
+}
+
+#installBtn {
+  border-color: #64ff9a;
+}
+
+#toast {
+  border: 1px solid #ffe66d;
+  background: #10162af5;
+  color: #ffe66d;
+  box-shadow: 0 0 18px #ffcf3377;
+}
+
+footer {
+  color: #8e9bb8;
+}
+
+@media (max-width: 560px) {
+  .app {
+    margin-top: 12px;
+    border-radius: 16px;
+  }
+
+  .game-wrap {
+    border-width: 2px;
+  }
+}
